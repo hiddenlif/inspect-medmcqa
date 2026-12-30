@@ -1,0 +1,52 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "inspect-medmcqa"
+version = "0.1.0"
+description = "Inspect AI evaluation for MedMCQA (Pal et al., 2022, arXiv:2203.14371v1): multi-subject biomedical and medical multiple-choice question answering."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+authors = [
+  { name = "Kalif Shear" },
+]
+dependencies = [
+  "datasets>=3.0",
+  "inspect-ai>=0.3.100",
+]
+
+[project.urls]
+Homepage = "https://github.com/hiddenlif/inspect-medmcqa"
+Repository = "https://github.com/hiddenlif/inspect-medmcqa"
+Paper = "https://arxiv.org/abs/2203.14371v1"
+
+[project.entry-points.inspect_ai]
+inspect_medmcqa = "inspect_medmcqa._registry"
+
+[project.optional-dependencies]
+dev = [
+  "mypy>=1.10",
+  "pytest>=8.0",
+  "ruff>=0.6",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+warn_unused_ignores = true
